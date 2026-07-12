@@ -12,8 +12,8 @@ import 'features/auth/presentation/pages/login_screen.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  
-  // Note: Before running, ensure you have ran `flutterfire configure` 
+
+  // Note: Before running, ensure you have ran `flutterfire configure`
   // or provided FirebaseOptions manually. For this demo, we assume DefaultFirebaseOptions
   // is standard or Firebase config is initialized gracefully.
   try {
@@ -23,7 +23,7 @@ void main() async {
   }
 
   await di.init();
-  
+
   runApp(const ReUseClosetApp());
 }
 
@@ -32,8 +32,12 @@ class ReUseClosetApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (_) => di.sl<AuthCubit>()..checkAuth(),
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider<AuthCubit>(
+          create: (context) => di.sl<AuthCubit>()..checkAuth(),
+        ),
+      ],
       child: MaterialApp(
         title: 'ReUse-Closet',
         theme: AppTheme.lightTheme,
@@ -62,7 +66,7 @@ class AuthWrapper extends StatelessWidget {
                   onPressed: () {
                     context.read<AuthCubit>().logout();
                   },
-                )
+                ),
               ],
             ),
             body: Center(
@@ -73,12 +77,10 @@ class AuthWrapper extends StatelessWidget {
             ),
           );
         } else if (state is Unauthenticated || state is AuthError) {
-          return const LoginScreen();
+          return const LoginView();
         } else {
           return const Scaffold(
-            body: Center(
-              child: CircularProgressIndicator(),
-            ),
+            body: Center(child: CircularProgressIndicator()),
           );
         }
       },

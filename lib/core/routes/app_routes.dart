@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import '../../features/auth/presentation/pages/login_screen.dart';
 import '../../features/auth/presentation/pages/register_screen.dart';
-import '../../features/auth/presentation/pages/splash_screen.dart';
-import '../../features/auth/presentation/pages/onboarding_screen.dart';
+import '../../features/onboarding/presentation/pages/splash_screen.dart';
+import '../../features/onboarding/presentation/pages/onboarding_screen.dart';
 import '../../features/auth/presentation/pages/forgot_password_screen.dart';
 import '../../features/auth/presentation/pages/setup_profile_screen.dart';
-import '../../main.dart'; // For AuthWrapper 
+import '../../main.dart'; // For AuthWrapper
 
 class AppRoutes {
   static const String initial = '/'; // Kept as initial for main.dart
@@ -26,13 +26,13 @@ class AppRoutes {
       case authWrapper:
         return MaterialPageRoute(builder: (_) => const AuthWrapper());
       case login:
-        return MaterialPageRoute(builder: (_) => const LoginScreen());
+        return MaterialPageRoute(builder: (_) => const LoginView());
       case register:
-        return MaterialPageRoute(builder: (_) => const RegisterScreen());
+        return MaterialPageRoute(builder: (_) => const RegisterView());
       case forgotPassword:
-        return MaterialPageRoute(builder: (_) => const ForgotPasswordScreen());
+        return MaterialPageRoute(builder: (_) => const ForgotPasswordView());
       case setupProfile:
-        return MaterialPageRoute(builder: (_) => const SetupProfileScreen());
+        return MaterialPageRoute(builder: (_) => const SetupProfileView());
       case home:
         // Temporary HomeScreen logic for phase 1.
         return MaterialPageRoute(
@@ -44,9 +44,7 @@ class AppRoutes {
       default:
         return MaterialPageRoute(
           builder: (_) => Scaffold(
-            body: Center(
-              child: Text('No route defined for \${settings.name}'),
-            ),
+            body: Center(child: Text('No route defined for \${settings.name}')),
           ),
         );
     }
