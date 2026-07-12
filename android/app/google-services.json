@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "991324079366",
+    "project_id": "reuse-closet",
+    "storage_bucket": "reuse-closet.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:991324079366:android:acf8dfd4589e802f99ca87",
+        "android_client_info": {
+          "package_name": "com.example.restyle"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCqH7xtQnM3Vqs0U0UXVGZJPhj-4NZzRN4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
